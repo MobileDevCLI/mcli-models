@@ -1,52 +1,28 @@
 {
   "schema": 1,
-  "updated_utc": "2026-11-23T20:00:00Z",
-  "source": "bundled",
+  "updated_utc": "2026-12-18T18:43:43Z",
+  "source": "refreshed",
   "refresh_url": "https://raw.githubusercontent.com/MobileDevCLI/mcli-models/main/models.json",
+  "sources_verified_2026-12-18": {
+    "claude": "GET api.anthropic.com/v1/models (OAuth)",
+    "gemini": "gemini-cli v0.74.1 packages/core/src/config/models.ts",
+    "codex": "openai/codex main codex-rs/models-manager/models.json",
+    "grok": "grok CLI 1.0.77 binary strings"
+  },
   "providers": {
     "claude": {
-      "default": "claude-opus-4-7",
+      "default": "claude-fable-5-2",
       "env_var": "ANTHROPIC_MODEL",
-      "notes": "backend=claude-run routes through the pinned 2.1.112 CLI (allowlist-filtered); backend=mcli-fable routes direct-to-API for post-pin models.",
+      "notes": "backend=claude-run = Claude Code CLI. Anthropic rejects Fable 5.x / Opus 5.x / 4.8 on Claude Code <2.1.290 (verified 2026-12-18), so those route via backend=mcli-fable (direct API, same OAuth) until the native-binary installer ships; mcli-model may upgrade them to claude-run when `claude --version` >= 2.1.290.",
       "models": [
         {
-          "id": "claude-opus-4-7",
-          "name": "Opus 4.7",
-          "backend": "claude-run"
-        },
-        {
-          "id": "claude-opus-4-6",
-          "name": "Opus 4.6",
-          "backend": "claude-run"
-        },
-        {
-          "id": "claude-opus-4-5",
-          "name": "Opus 4.5",
-          "backend": "claude-run"
-        },
-        {
-          "id": "claude-sonnet-4-6",
-          "name": "Sonnet 4.6",
-          "backend": "claude-run"
-        },
-        {
-          "id": "claude-sonnet-4-5",
-          "name": "Sonnet 4.5",
-          "backend": "claude-run"
-        },
-        {
-          "id": "claude-haiku-4-5-20251001",
-          "name": "Haiku 4.5",
-          "backend": "claude-run"
+          "id": "claude-fable-5-2",
+          "name": "Fable 5.2",
+          "backend": "mcli-fable"
         },
         {
           "id": "claude-fable-5-1",
           "name": "Fable 5.1",
-          "backend": "mcli-fable"
-        },
-        {
-          "id": "claude-fable-5-2",
-          "name": "Fable 5.2",
           "backend": "mcli-fable"
         },
         {
@@ -55,69 +31,199 @@
           "backend": "mcli-fable"
         },
         {
-          "id": "claude-opus-6-0",
-          "name": "Opus 6.0",
+          "id": "claude-sonnet-5-5",
+          "name": "Sonnet 5.5",
           "backend": "mcli-fable"
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "name": "Haiku 5.5",
+          "backend": "mcli-fable"
+        },
+        {
+          "id": "claude-opus-5",
+          "name": "Opus 5",
+          "backend": "mcli-fable"
+        },
+        {
+          "id": "claude-sonnet-5",
+          "name": "Sonnet 5",
+          "backend": "mcli-fable"
+        },
+        {
+          "id": "claude-fable-5",
+          "name": "Fable 5",
+          "backend": "mcli-fable"
+        },
+        {
+          "id": "claude-opus-4-8",
+          "name": "Opus 4.8",
+          "backend": "mcli-fable"
+        },
+        {
+          "id": "claude-opus-4-7",
+          "name": "Opus 4.7",
+          "backend": "claude-run"
+        },
+        {
+          "id": "claude-sonnet-4-6",
+          "name": "Sonnet 4.6",
+          "backend": "claude-run"
+        },
+        {
+          "id": "claude-opus-4-6",
+          "name": "Opus 4.6",
+          "backend": "claude-run"
+        },
+        {
+          "id": "claude-haiku-4-5-20251001",
+          "name": "Haiku 4.5",
+          "backend": "claude-run"
         }
       ]
     },
     "gemini": {
-      "default": "gemini-2.0-flash-exp",
+      "default": "gemini-3.1-pro-preview",
       "env_var": "GEMINI_MODEL",
-      "notes": "backend=gemini is the pinned 0.38.0 CLI; it reads $GEMINI_MODEL at launch.",
+      "notes": "backend=gemini is the Gemini CLI; reads $GEMINI_MODEL at launch. IDs from gemini-cli 0.74.1 models.ts.",
       "models": [
         {
-          "id": "gemini-2.0-flash-exp",
-          "name": "Gemini 2.0 Flash",
+          "id": "gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro (preview)",
           "backend": "gemini"
         },
         {
-          "id": "gemini-1.5-pro",
-          "name": "Gemini 1.5 Pro",
+          "id": "gemini-3-pro-preview",
+          "name": "Gemini 3 Pro (preview)",
           "backend": "gemini"
         },
         {
-          "id": "gemini-1.5-flash",
-          "name": "Gemini 1.5 Flash",
+          "id": "gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "backend": "gemini"
+        },
+        {
+          "id": "gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "backend": "gemini"
+        },
+        {
+          "id": "gemini-3.5-flash-lite",
+          "name": "Gemini 3.5 Flash Lite",
+          "backend": "gemini"
+        },
+        {
+          "id": "gemini-2.5-pro",
+          "name": "Gemini 2.5 Pro",
+          "backend": "gemini"
+        },
+        {
+          "id": "auto-gemini-3",
+          "name": "Auto (Gemini 3 router)",
           "backend": "gemini"
         }
       ]
     },
     "codex": {
-      "default": "gpt-5",
+      "default": "gpt-6.3-astra",
       "env_var": "OPENAI_MODEL",
-      "notes": "backend=codex-run is the OpenAI Codex CLI wrapper.",
+      "notes": "backend=codex-run is the OpenAI Codex CLI wrapper. IDs/order from openai/codex models-manager/models.json priority.",
       "models": [
         {
-          "id": "gpt-5",
-          "name": "GPT-5",
+          "id": "gpt-6.3-astra",
+          "name": "GPT-6.3 Astra",
           "backend": "codex-run"
         },
         {
-          "id": "gpt-5-mini",
-          "name": "GPT-5 mini",
+          "id": "gpt-6.2-sol",
+          "name": "GPT-6.2 Sol",
           "backend": "codex-run"
         },
         {
-          "id": "gpt-4.1",
-          "name": "GPT-4.1",
+          "id": "gpt-6.2-astra",
+          "name": "GPT-6.2 Astra",
+          "backend": "codex-run"
+        },
+        {
+          "id": "gpt-6.1-terra",
+          "name": "GPT-6.1 Terra",
+          "backend": "codex-run"
+        },
+        {
+          "id": "gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "backend": "codex-run"
+        },
+        {
+          "id": "gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "backend": "codex-run"
+        },
+        {
+          "id": "gpt-6-sol",
+          "name": "GPT-6 Sol",
+          "backend": "codex-run"
+        },
+        {
+          "id": "gpt-6-luna",
+          "name": "GPT-6 Luna",
+          "backend": "codex-run"
+        },
+        {
+          "id": "gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "backend": "codex-run"
+        },
+        {
+          "id": "gpt-5.6-terra",
+          "name": "GPT-5.6 Terra",
+          "backend": "codex-run"
+        },
+        {
+          "id": "gpt-5.6-luna",
+          "name": "GPT-5.6 Luna",
+          "backend": "codex-run"
+        },
+        {
+          "id": "gpt-5.5",
+          "name": "GPT-5.5",
           "backend": "codex-run"
         }
       ]
     },
     "grok": {
-      "default": "grok-4",
+      "default": "grok-4.7",
       "env_var": "XAI_MODEL",
-      "notes": "backend=grok-run is the xAI Grok CLI wrapper.",
+      "notes": "backend=grok-run is the xAI Grok CLI wrapper. IDs from grok CLI 1.0.77.",
       "models": [
         {
-          "id": "grok-4",
-          "name": "Grok 4",
+          "id": "grok-4.7",
+          "name": "Grok 4.7",
           "backend": "grok-run"
         },
         {
-          "id": "grok-3",
-          "name": "Grok 3",
+          "id": "grok-4.7-high-fast",
+          "name": "Grok 4.7 High Fast",
+          "backend": "grok-run"
+        },
+        {
+          "id": "grok-4.6",
+          "name": "Grok 4.6",
+          "backend": "grok-run"
+        },
+        {
+          "id": "grok-4.5",
+          "name": "Grok 4.5",
+          "backend": "grok-run"
+        },
+        {
+          "id": "grok-4-1-fast-non-reasoning",
+          "name": "Grok 4.1 Fast",
+          "backend": "grok-run"
+        },
+        {
+          "id": "grok-4",
+          "name": "Grok 4",
           "backend": "grok-run"
         }
       ]
