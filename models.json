@@ -13,52 +13,52 @@
     "claude": {
       "default": "claude-fable-5-2",
       "env_var": "ANTHROPIC_MODEL",
-      "notes": "backend=claude-run = Claude Code CLI. Anthropic rejects Fable 5.x / Opus 5.x / 4.8 on Claude Code <2.1.290 (verified 2026-12-18), so those route via backend=mcli-fable (direct API, same OAuth) until the native-binary installer ships; mcli-model may upgrade them to claude-run when `claude --version` >= 2.1.290.",
+      "notes": "backend=claude-run = Claude Code CLI. As of rc.268 claude-run prefers native 2.1.3xx via glibc-runner (see claude-native installer), which accepts Fable 5.x / Opus 5.x / 4.8 directly. Fallback = pinned 2.1.112 via proot \u2014 that path cannot serve post-pin IDs, so devices still on the pre-rc.268 fallback would see an API 400 for these IDs. Pre-pin IDs (Opus 4.7, Sonnet 4.6, Haiku 4.5) remain safe on both paths.",
       "models": [
         {
           "id": "claude-fable-5-2",
           "name": "Fable 5.2",
-          "backend": "mcli-fable"
+          "backend": "claude-run"
         },
         {
           "id": "claude-fable-5-1",
           "name": "Fable 5.1",
-          "backend": "mcli-fable"
+          "backend": "claude-run"
         },
         {
           "id": "claude-opus-5-5",
           "name": "Opus 5.5",
-          "backend": "mcli-fable"
+          "backend": "claude-run"
         },
         {
           "id": "claude-sonnet-5-5",
           "name": "Sonnet 5.5",
-          "backend": "mcli-fable"
+          "backend": "claude-run"
         },
         {
           "id": "claude-haiku-5-5",
           "name": "Haiku 5.5",
-          "backend": "mcli-fable"
+          "backend": "claude-run"
         },
         {
           "id": "claude-opus-5",
           "name": "Opus 5",
-          "backend": "mcli-fable"
+          "backend": "claude-run"
         },
         {
           "id": "claude-sonnet-5",
           "name": "Sonnet 5",
-          "backend": "mcli-fable"
+          "backend": "claude-run"
         },
         {
           "id": "claude-fable-5",
           "name": "Fable 5",
-          "backend": "mcli-fable"
+          "backend": "claude-run"
         },
         {
           "id": "claude-opus-4-8",
           "name": "Opus 4.8",
-          "backend": "mcli-fable"
+          "backend": "claude-run"
         },
         {
           "id": "claude-opus-4-7",
