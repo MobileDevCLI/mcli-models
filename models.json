@@ -95,7 +95,7 @@
     "gemini": {
       "default": "gemini-3.1-pro-preview",
       "env_var": "GEMINI_MODEL",
-      "notes": "backend=gemini is the Gemini CLI; reads $GEMINI_MODEL at launch. IDs from gemini-cli 0.74.1 models.ts.",
+      "notes": "Gemini CLI only serves enterprise and API-key users since 2026-06-18. Personal accounts: use agy (Antigravity), which has its own model picker.",
       "models": [
         {
           "id": "gemini-3.1-pro-preview",
@@ -137,7 +137,7 @@
     "codex": {
       "default": "gpt-6.3-astra",
       "env_var": "OPENAI_MODEL",
-      "notes": "backend=codex-run is the OpenAI Codex CLI wrapper. IDs/order from openai/codex models-manager/models.json priority.",
+      "notes": "backend=codex-run. Codex has no model variable; codex-run turns OPENAI_MODEL into its -m flag.",
       "models": [
         {
           "id": "gpt-6.3-astra",
@@ -203,8 +203,8 @@
     },
     "grok": {
       "default": "grok-4.7",
-      "env_var": "XAI_MODEL",
-      "notes": "backend=grok-run is the xAI Grok CLI wrapper. IDs from grok CLI 1.0.77.",
+      "env_var": "GROK_DEFAULT_MODEL",
+      "notes": "backend=grok-run. Grok ignores XAI_MODEL; GROK_DEFAULT_MODEL works (tested on 1.0.116).",
       "models": [
         {
           "id": "grok-4.7",
